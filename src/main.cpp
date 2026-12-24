@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <musica.h>
 int LEFT = 3;
 int CENTER = 5;
 int RIGHT = 6;
@@ -12,8 +13,7 @@ void setup() {
  pinMode(RIGHT, OUTPUT);
  pinMode(LEFT, OUTPUT);
  pinMode(TOP, OUTPUT);
- pinMode(buzzer1, OUTPUT);
- pinMode(buzzer2, OUTPUT);
+ startMusic();
 }
 
 int calculatePWM(int value = 0) {
