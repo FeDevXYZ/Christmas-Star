@@ -21,5 +21,16 @@ int calculatePWM(int value = 0) {
  return calculated;
 }
 void loop() {
-
+ for (int i = 50; i < 455; i++){
+  analogWrite(LEFT, constrain(calculatePWM(i), 0, 255));
+  analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
+  analogWrite(RIGHT, constrain(calculatePWM(i)-200, 0, 255));
+  delay(50);
+ }
+ for (int i = 50; i < 455; i++){
+  analogWrite(LEFT, 255-constrain(calculatePWM(i), 0, 255));
+  analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
+  analogWrite(RIGHT, 255-constrain(calculatePWM(i)-200, 0, 255));
+  delay(50);
+ }
 }
