@@ -16,6 +16,10 @@ void setup() {
  pinMode(buzzer2, OUTPUT);
 }
 
+int calculatePWM(int value = 0) {
+ int calculated = 255 * pow((float)value / 255.0, 2.2);
+ return calculated;
+}
 void loop() {
 
 }
