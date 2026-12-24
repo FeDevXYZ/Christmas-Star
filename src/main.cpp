@@ -34,6 +34,9 @@ void checkHTTP() {
  if (request.indexOf("GET /anim/6") >= 0) {
   selectedAnimation = 6;
  }
+ if (request.indexOf("GET /anim/7") >= 0) {
+  selectedAnimation = 7;
+ }
  if (request.indexOf("GET /musica HTTP") >= 0) {
   riproduciMusica = !riproduciMusica;
  }
@@ -80,6 +83,7 @@ void checkHTTP() {
 <button onclick="location.href='/anim/4'">Fade 2</button>
 <button onclick="location.href='/anim/5'">Fade 1</button>
 <button onclick="location.href='/anim/6'">Fade 3</button>
+<button onclick="location.href='/anim/7'">Random</button>
 <div></div><div></div>
 <button onclick="location.href='/musica'">Toggle musica</button>
 <div></div>
@@ -97,10 +101,14 @@ void checkHTTP() {
 )rawliteral");
  client.stop();
 }
+bool override = false;
 bool shouldStopAnimation() {
  checkHTTP();
- if (playingAnimation != selectedAnimation) {
-  return true;
+ if (!override){
+  if (playingAnimation != selectedAnimation) {
+   return true;
+  }
+  return false;
  }
  return false;
 }
@@ -274,14 +282,26 @@ void blink2() {
   }
  }
 }
+void randomAnim() {
+ int a = random(1, 7);
+ switch (a) {
+  case 1: blink2(); break;
+  case 2: fade4(); break;
+  case 3: blink1(); break;
+  case 4: fade2(); break;
+  case 5: fade1(); break;
+  case 6: fade3(); break;
+ }
+}
 void loop() {
  playingAnimation = selectedAnimation;
  switch (playingAnimation) {
-  case 1: blink2(); break;
-   case 2: fade4(); break;
-   case 3: blink1(); break;
-   case 4: fade2(); break;
-  case 5: fade1(); break;
-  case 6: fade3(); break;
+  case 1: blink2(); override=false; break;
+   case 2: fade4(); override=false; break;
+   case 3: blink1(); override=false; break;
+   case 4: fade2(); override=false; break;
+  case 5: fade1(); override=false; break;
+  case 6: fade3(); override=false; break;
+  case 7: randomAnim(); override=true; break;
  }
 }
