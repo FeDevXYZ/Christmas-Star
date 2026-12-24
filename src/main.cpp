@@ -88,7 +88,37 @@ void fade4(){
   delay(50);
  }
 }
+// Fast blink | left - center/top - right |
+void blink1() {
+ for (int i = 0; i < 5; i++) {
+  digitalWrite(LEFT, LOW);
+  digitalWrite(RIGHT, LOW);
+  digitalWrite(CENTER, LOW);
+  digitalWrite(TOP, LOW);
+  delay(500);
+  digitalWrite(LEFT, HIGH);
+  digitalWrite(RIGHT, HIGH);
+  delay(250);
+  digitalWrite(CENTER, HIGH);
+  delay(250);
+  digitalWrite(TOP, HIGH);
+  delay(250);
+  for (int i = 0; i < 4; i++) {
+   digitalWrite(LEFT, LOW);
+   digitalWrite(RIGHT, LOW);
+   digitalWrite(CENTER, LOW);
+   digitalWrite(TOP, LOW);
+   delay(100);
+   digitalWrite(LEFT, HIGH);
+   digitalWrite(RIGHT, HIGH);
+   digitalWrite(CENTER, HIGH);
+   digitalWrite(TOP, HIGH);
+   delay(100);
+  }
+ }
+}
 void loop() {
+ blink1();
  fade4();
  fade2();
  fade1();
