@@ -54,5 +54,6 @@ void fade2(){
  }
 }
 void loop() {
- fade1;
+ fade2();
+ fade1();
 }
