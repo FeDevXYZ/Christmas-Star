@@ -23,17 +23,17 @@ int calculatePWM(int value = 0) {
 
 void fade1(){
  for (int i = 50; i < 455; i++){
-  analogWrite(LEFT, constrain(calculatePWM(i), 0, 255));
+  analogWrite(LEFT, constrain(calculatePWM(i), 0, 255)-60);
   analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, constrain(calculatePWM(i)-50, 0, 255));
-  analogWrite(RIGHT, constrain(calculatePWM(i)-200, 0, 255));
+  analogWrite(RIGHT, constrain(calculatePWM(i)-200, 0, 255)-60);
   delay(50);
  }
  for (int i = 50; i < 455; i++){
-  analogWrite(LEFT, 255-constrain(calculatePWM(i), 0, 255));
+  analogWrite(LEFT, 255-constrain(calculatePWM(i), 0, 255)-60);
   analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, 255-constrain(calculatePWM(i)-50, 0, 255));
-  analogWrite(RIGHT, 255-constrain(calculatePWM(i)-200, 0, 255));
+  analogWrite(RIGHT, 255-constrain(calculatePWM(i)-200, 0, 255)-60);
   delay(50);
  }
 }
