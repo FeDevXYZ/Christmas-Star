@@ -61,6 +61,58 @@ void checkHTTP() {
  if (request.indexOf("GET /musica/6") >= 0) {
   selectMusic(6);
  }
+ client.print(R"rawliteral(
+<!DOCTYPE html>
+<html>
+<head>
+<title>Christmas Star</title>
+</head>
+<body>
+<h1 style="z-index: 10">Christmas Star</h1>
+<div class="section">
+<p> Light controls</p>
+<button onclick="location.href='/anim/3'">Blink (dal basso verso l'alto)</button>
+<button onclick="location.href='/anim/1'">Blink (dall'alto verso il basso)</button>
+<button onclick="location.href='/anim/5'">Fade (da sinistra verso destra) </button>
+<button onclick="location.href='/anim/6'">Fade (da destra verso sinistra)</button>
+<button onclick="location.href='/anim/4'">Fade (dal basso verso l'alto)</button>
+<button onclick="location.href='/anim/2'">Fade (dall'alto verso il basso)</button>
+<button onclick="location.href='/anim/7'">Random</button>
+</div>
+<p> </p>
+<div class="section"><p>Music controls</p>
+<button onclick="location.href='/musica'">Toggle musica</button>
+<p> </p>
+<button onclick="location.href='/musica/0'">Carol of the bells</button>
+<button onclick="location.href='/musica/1'">Jingle Bells</button>
+<button onclick="location.href='/musica/2'">We wish you a merry Christmas</button>
+<button onclick="location.href='/musica/3'">Deck the halls</button>
+<button onclick="location.href='/musica/4'">Astro del ciel</button>
+<button onclick="location.href='/musica/5'">Joy to the world</button>
+<button onclick="location.href='/musica/6'">Adeste fideles</button>
+<button onclick="location.href='/musica/7'">Gloria</button>
+<button onclick="location.href='/musica/8'">Tu scendi dalle stelle</button>
+<button onclick="location.href='/musica/9'">Random music</button>
+</div>
+</body>
+<style>
+  button{
+    border-radius: 10px;
+    margin: 5px;
+    color: black;
+    background: white;
+    border: solid 1px black;
+    padding: 2px 8px 2px 8px;
+  }
+  .section{
+   border-radius: 10px;
+   margin: 24px 4px 24px 8px;
+   padding: 16px 8px 16px 8px;
+   background: #faf9e3;
+  }
+</style>
+</html>
+)rawliteral");
  if (request.indexOf("GET /musica/7") >= 0) {
   selectMusic(7);
  }
@@ -72,37 +124,6 @@ void checkHTTP() {
  }
 
 
- client.print(R"rawliteral(
-<!DOCTYPE html>
-<html>
-<head>
-<title>Christmas Star</title>
-</head>
-<body>
-<h1>Christmas Star</h1>
-<button onclick="location.href='/anim/1'">Blink 2</button>
-<button onclick="location.href='/anim/2'">Fade 4</button>
-<button onclick="location.href='/anim/3'">Blink 1</button>
-<button onclick="location.href='/anim/4'">Fade 2</button>
-<button onclick="location.href='/anim/5'">Fade 1</button>
-<button onclick="location.href='/anim/6'">Fade 3</button>
-<button onclick="location.href='/anim/7'">Random</button>
-<div></div><div></div>
-<button onclick="location.href='/musica'">Toggle musica</button>
-<div></div>
-<button onclick="location.href='/musica/0'">Carol of the bells</button>
-<button onclick="location.href='/musica/1'">Jingle Bells</button>
-<button onclick="location.href='/musica/2'">We wish you a merry Christmas</button>
-<button onclick="location.href='/musica/3'">Deck the halls</button>
-<button onclick="location.href='/musica/4'">Astro del ciel</button>
-<button onclick="location.href='/musica/5'">Joy to the world</button>
-<button onclick="location.href='/musica/6'">Adeste fideles</button>
-<button onclick="location.href='/musica/7'">Gloria</button>
-<button onclick="location.href='/musica/8'">Tu scendi dalle stelle</button>
-<button onclick="location.href='/musica/9'">Random music</button>
-</body>
-</html>
-)rawliteral");
  client.stop();
 }
 bool override = false;
