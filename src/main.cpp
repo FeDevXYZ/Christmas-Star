@@ -1,16 +1,21 @@
 #include <Arduino.h>
 void setup() {
- for (int i = 0; i < 13; i++) {
-  pinMode(i, OUTPUT);
- }
  Serial.begin(9600);
+ int LEFT = 3;
+ int CENTER = 5;
+ int RIGHT = 6;
+ int TOP = 9;
+ int buzzer1 = 10;
+ int buzzer2 = 11;
+ pinMode(LEFT, OUTPUT);
+ pinMode(CENTER, OUTPUT);
+ pinMode(RIGHT, OUTPUT);
+ pinMode(LEFT, OUTPUT);
+ pinMode(TOP, OUTPUT);
+ pinMode(buzzer1, OUTPUT);
+ pinMode(buzzer2, OUTPUT);
 }
 
 void loop() {
- for (int i = 0; i < 13; i++) {
-  digitalWrite(i-1, LOW);
-  digitalWrite(i, HIGH);
-  Serial.println(i);
-  delay(1000);
- }
+
 }
