@@ -1,5 +1,66 @@
 #include <Arduino.h>
 #include <musica.h>
+#include <WiFiS3.h>
+const char* ssid = "";
+const char* password = "";
+WiFiServer server(80);
+int selectedAnimation = 1;
+int playingAnimation = 1;
+void checkHTTP() {
+ WiFiClient client = server.available();
+ if (!client) return;
+ client.setTimeout(100);
+ String request = client.readStringUntil('\n');
+ request.trim();
+ if (request.indexOf("GET /anim/1") >= 0) {
+  selectedAnimation = 1;
+ }
+ if (request.indexOf("GET /anim/2") >= 0) {
+  selectedAnimation = 2;
+ }
+ if (request.indexOf("GET /anim/3") >= 0) {
+  selectedAnimation = 3;
+ }
+ if (request.indexOf("GET /anim/4") >= 0) {
+  selectedAnimation = 4;
+ }
+ if (request.indexOf("GET /anim/5") >= 0) {
+  selectedAnimation = 5;
+ }
+ if (request.indexOf("GET /anim/5") >= 0) {
+  selectedAnimation = 5;
+ }
+ if (request.indexOf("GET /anim/6") >= 0) {
+  selectedAnimation = 6;
+ }
+
+ client.print(R"rawliteral(
+<!DOCTYPE html>
+<html>
+<head>
+<title>Christmas Star</title>
+</head>
+<body>
+<h1>Christmas Star</h1>
+<button onclick="location.href='/anim/1'">Blink 2</button>
+<button onclick="location.href='/anim/2'">Fade 4</button>
+<button onclick="location.href='/anim/3'">Blink 1</button>
+<button onclick="location.href='/anim/4'">Fade 2</button>
+<button onclick="location.href='/anim/5'">Fade 1</button>
+<button onclick="location.href='/anim/6'">Fade 3</button>
+</body>
+</html>
+)rawliteral");
+ client.stop();
+}
+bool shouldStopAnimation() {
+ checkHTTP();
+ if (playingAnimation != selectedAnimation) {
+  return true;
+ }
+ return false;
+}
+
 int LEFT = 3;
 int CENTER = 5;
 int RIGHT = 6;
@@ -13,6 +74,19 @@ void setup() {
  pinMode(RIGHT, OUTPUT);
  pinMode(LEFT, OUTPUT);
  pinMode(TOP, OUTPUT);
+ int status = WiFi.begin(ssid, password);
+ while (status != WL_CONNECTED) {
+  analogWrite(TOP, 255);
+ }
+ analogWrite(RIGHT, 255);
+ server.begin();
+ Serial.println(WiFi.localIP());
+ while (WiFi.localIP() == IPAddress(0,0,0,0)) {
+  Serial.println("Nothing yet...");
+  delay(500);
+ }
+ Serial.print("Seems like it connected. IP: ");
+ Serial.println(WiFi.localIP());
  startMusic();
 }
 
@@ -23,6 +97,7 @@ int calculatePWM(int value = 0) {
 // From left to right
 void fade1(){
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, constrain(calculatePWM(i)-50, 0, 255));
@@ -30,6 +105,7 @@ void fade1(){
   delay(50);
  }
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, 255-constrain(calculatePWM(i)-50, 0, 255));
@@ -40,6 +116,7 @@ void fade1(){
 // From bottom to top
 void fade2(){
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, constrain(calculatePWM(i), 0, 200));
   analogWrite(RIGHT, constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
@@ -47,6 +124,7 @@ void fade2(){
   delay(50);
  }
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(RIGHT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
@@ -57,6 +135,7 @@ void fade2(){
 // From right to left
 void fade3(){
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(RIGHT, constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, constrain(calculatePWM(i)-50, 0, 255));
@@ -64,6 +143,7 @@ void fade3(){
   delay(50);
  }
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(RIGHT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
   analogWrite(TOP, 255-constrain(calculatePWM(i)-50, 0, 255));
@@ -74,6 +154,7 @@ void fade3(){
 // From top to bottom
 void fade4(){
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, constrain(calculatePWM(i)-150, 0, 200));
   analogWrite(RIGHT, constrain(calculatePWM(i)-150, 0, 200));
   analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
@@ -81,6 +162,7 @@ void fade4(){
   delay(50);
  }
  for (int i = 50; i < 455; i++){
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(RIGHT, 200-constrain(calculatePWM(i), 0, 200));
   analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
@@ -91,6 +173,7 @@ void fade4(){
 // Fast blink | left - center/top - right |
 void blink1() {
  for (int i = 0; i < 5; i++) {
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, 0);
   analogWrite(RIGHT, 0);
   analogWrite(CENTER, 0);
@@ -120,6 +203,7 @@ void blink1() {
 // Fast blink | left - center/top - right |
 void blink2() {
  for (int i = 0; i < 5; i++) {
+  if (shouldStopAnimation()) {return;}
   analogWrite(LEFT, 0);
   analogWrite(RIGHT, 0);
   analogWrite(CENTER, 0);
@@ -147,12 +231,13 @@ void blink2() {
  }
 }
 void loop() {
- blink2();
- fade4();
- blink1();
- fade2();
- blink2();
- fade1();
- blink1();
- fade3();
+ playingAnimation = selectedAnimation;
+ switch (playingAnimation) {
+  case 1: blink2(); break;
+   case 2: fade4(); break;
+   case 3: blink1(); break;
+   case 4: fade2(); break;
+  case 5: fade1(); break;
+  case 6: fade3(); break;
+ }
 }
