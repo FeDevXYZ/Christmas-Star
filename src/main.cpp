@@ -91,28 +91,28 @@ void fade4(){
 // Fast blink | left - center/top - right |
 void blink1() {
  for (int i = 0; i < 5; i++) {
-  digitalWrite(LEFT, LOW);
-  digitalWrite(RIGHT, LOW);
-  digitalWrite(CENTER, LOW);
-  digitalWrite(TOP, LOW);
+  analogWrite(LEFT, 0);
+  analogWrite(RIGHT, 0);
+  analogWrite(CENTER, 0);
+  analogWrite(TOP, 0);
   delay(500);
-  digitalWrite(LEFT, HIGH);
-  digitalWrite(RIGHT, HIGH);
+  analogWrite(LEFT, 255);
+  analogWrite(RIGHT, 255);
   delay(250);
-  digitalWrite(CENTER, HIGH);
+  analogWrite(CENTER, 255);
   delay(250);
-  digitalWrite(TOP, HIGH);
+  analogWrite(TOP, 255);
   delay(250);
   for (int i = 0; i < 4; i++) {
-   digitalWrite(LEFT, LOW);
-   digitalWrite(RIGHT, LOW);
-   digitalWrite(CENTER, LOW);
-   digitalWrite(TOP, LOW);
+   analogWrite(LEFT, 0);
+   analogWrite(RIGHT, 0);
+   analogWrite(CENTER, 0);
+   analogWrite(TOP, 0);
    delay(100);
-   digitalWrite(LEFT, HIGH);
-   digitalWrite(RIGHT, HIGH);
-   digitalWrite(CENTER, HIGH);
-   digitalWrite(TOP, HIGH);
+   analogWrite(LEFT, 255);
+   analogWrite(RIGHT, 255);
+   analogWrite(CENTER, 255);
+   analogWrite(TOP, 255);
    delay(100);
   }
  }
@@ -120,28 +120,28 @@ void blink1() {
 // Fast blink | left - center/top - right |
 void blink2() {
  for (int i = 0; i < 5; i++) {
-  digitalWrite(LEFT, LOW);
-  digitalWrite(RIGHT, LOW);
-  digitalWrite(CENTER, LOW);
-  digitalWrite(TOP, LOW);
+  analogWrite(LEFT, 0);
+  analogWrite(RIGHT, 0);
+  analogWrite(CENTER, 0);
+  analogWrite(TOP, 0);
   delay(500);
-  digitalWrite(TOP, HIGH);
+  analogWrite(TOP, 255);
   delay(250);
-  digitalWrite(CENTER, HIGH);
+  analogWrite(CENTER, 255);
   delay(250);
-  digitalWrite(LEFT, HIGH);
-  digitalWrite(RIGHT, HIGH);
+  analogWrite(LEFT, 255);
+  analogWrite(RIGHT, 255);
   delay(250);
   for (int i = 0; i < 4; i++) {
-   digitalWrite(LEFT, LOW);
-   digitalWrite(RIGHT, LOW);
-   digitalWrite(CENTER, LOW);
-   digitalWrite(TOP, LOW);
+   analogWrite(LEFT, 0);
+   analogWrite(RIGHT, 0);
+   analogWrite(CENTER, 0);
+   analogWrite(TOP, 0);
    delay(100);
-   digitalWrite(LEFT, HIGH);
-   digitalWrite(RIGHT, HIGH);
-   digitalWrite(CENTER, HIGH);
-   digitalWrite(TOP, HIGH);
+   analogWrite(LEFT, 255);
+   analogWrite(RIGHT, 255);
+   analogWrite(CENTER, 255);
+   analogWrite(TOP, 255);
    delay(100);
   }
  }
@@ -149,8 +149,10 @@ void blink2() {
 void loop() {
  blink2();
  fade4();
- fade2();
  blink1();
+ fade2();
+ blink2();
  fade1();
+ blink1();
  fade3();
 }
