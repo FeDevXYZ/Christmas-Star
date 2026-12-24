@@ -20,7 +20,7 @@ int calculatePWM(int value = 0) {
  int calculated = 255 * pow((float)value / 255.0, 2.2);
  return calculated;
 }
-
+// From left to right
 void fade1(){
  for (int i = 50; i < 455; i++){
   analogWrite(LEFT, constrain(calculatePWM(i), 0, 255)-60);
@@ -37,6 +37,7 @@ void fade1(){
   delay(50);
  }
 }
+// From bottom to top
 void fade2(){
  for (int i = 50; i < 455; i++){
   analogWrite(LEFT, constrain(calculatePWM(i), 0, 255)-60);
