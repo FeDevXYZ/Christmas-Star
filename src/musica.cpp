@@ -275,6 +275,9 @@ void selectMusic(uint8_t music) {
   if (music < 9) {
     requestedMusic = music;
   }
+  else {
+    requestedMusic = random(1,9);
+  }
 }
 
 static void suona(timer_callback_args_t *) {

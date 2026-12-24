@@ -67,6 +67,9 @@ void checkHTTP() {
  if (request.indexOf("GET /musica/8") >= 0) {
   selectMusic(8);
  }
+ if (request.indexOf("GET /musica/9") >= 0) {
+  selectMusic(9);
+ }
 
 
  client.print(R"rawliteral(
@@ -96,6 +99,7 @@ void checkHTTP() {
 <button onclick="location.href='/musica/6'">Adeste fideles</button>
 <button onclick="location.href='/musica/7'">Gloria</button>
 <button onclick="location.href='/musica/8'">Tu scendi dalle stelle</button>
+<button onclick="location.href='/musica/9'">Random music</button>
 </body>
 </html>
 )rawliteral");
