@@ -54,7 +54,25 @@ void fade2(){
   delay(50);
  }
 }
+// From right to left
+void fade3(){
+ for (int i = 50; i < 455; i++){
+  analogWrite(RIGHT, constrain(calculatePWM(i), 0, 255)-60);
+  analogWrite(CENTER, constrain(calculatePWM(i)-100, 0, 255));
+  analogWrite(TOP, constrain(calculatePWM(i)-50, 0, 255));
+  analogWrite(LEFT, constrain(calculatePWM(i)-200, 0, 255)-60);
+  delay(50);
+ }
+ for (int i = 50; i < 455; i++){
+  analogWrite(RIGHT, 255-constrain(calculatePWM(i), 0, 255)-60);
+  analogWrite(CENTER, 255-constrain(calculatePWM(i)-100, 0, 255));
+  analogWrite(TOP, 255-constrain(calculatePWM(i)-50, 0, 255));
+  analogWrite(LEFT, 255-constrain(calculatePWM(i)-200, 0, 255)-60);
+  delay(50);
+ }
+}
 void loop() {
  fade2();
  fade1();
+ fade3();
 }
