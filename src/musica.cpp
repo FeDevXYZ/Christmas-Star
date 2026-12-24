@@ -1,6 +1,6 @@
 #include "musica.h"
 #include <FspTimer.h>
-
+extern bool riproduciMusica;
 // Arduino Uno R4. Buzzer passivi: pin 10 = melodia, pin 11 = basso.
 
 const uint32_t TICK_HZ = 32000;  // interrupt al secondo
@@ -261,43 +261,45 @@ const uint16_t LENTEZZA = 125;    // 100 = velocita' di prima
 static FspTimer timerMusica;
 
 static void suona(timer_callback_args_t *) {
-  static uint8_t brano = 0, ripetizione = 0;
-  static uint16_t indice = 0;
-  static uint32_t restanti = 0, totale = 0;
-  static uint16_t passo1, passo2, fase1, fase2, soglia;
+  if (riproduciMusica){
+    static uint8_t brano = 0, ripetizione = 0;
+    static uint16_t indice = 0;
+    static uint32_t restanti = 0, totale = 0;
+    static uint16_t passo1, passo2, fase1, fase2, soglia;
 
-  if (restanti == 0) {  // carica la nota successiva
-    const Canzone &c = playlist[brano];
-    passo1 = c.note[indice].melodia;
-    passo2 = c.note[indice].basso;
-    uint32_t ms = (uint32_t)c.note[indice].durata * c.msOttavo * LENTEZZA / 100;
-    restanti = totale = ms * (TICK_HZ / 1000);
-    fase1 = fase2 = 0;
-    soglia = 32768;
-    if (++indice >= c.lunghezza) {
-      indice = 0;
-      if (++ripetizione >= RIPETIZIONI) {
-        ripetizione = 0;
-        brano = (brano + 1) % NUM_CANZONI;
+    if (restanti == 0) {  // carica la nota successiva
+      const Canzone &c = playlist[brano];
+      passo1 = c.note[indice].melodia;
+      passo2 = c.note[indice].basso;
+      uint32_t ms = (uint32_t)c.note[indice].durata * c.msOttavo * LENTEZZA / 100;
+      restanti = totale = ms * (TICK_HZ / 1000);
+      fase1 = fase2 = 0;
+      soglia = 32768;
+      if (++indice >= c.lunghezza) {
+        indice = 0;
+        if (++ripetizione >= RIPETIZIONI) {
+          ripetizione = 0;
+          brano = (brano + 1) % NUM_CANZONI;
+        }
       }
     }
-  }
-  restanti--;
+    restanti--;
 
-  if (restanti < STACCO) {
-    digitalWrite(10, LOW);
-    digitalWrite(11, LOW);
-    return;
-  }
+    if (restanti < STACCO) {
+      digitalWrite(10, LOW);
+      digitalWrite(11, LOW);
+      return;
+    }
 
-  if ((restanti & 255) == 0) {  // sfumatura, circa ogni 8 ms
-    soglia = 4000 + 28768UL * (restanti >> 4) / (totale >> 4);
-  }
+    if ((restanti & 255) == 0) {  // sfumatura, circa ogni 8 ms
+      soglia = 4000 + 28768UL * (restanti >> 4) / (totale >> 4);
+    }
 
-  fase1 += passo1;
-  fase2 += passo2;
-  digitalWrite(10, (passo1 && fase1 < soglia) ? HIGH : LOW);
-  digitalWrite(11, (passo2 && fase2 < 10000) ? HIGH : LOW);
+    fase1 += passo1;
+    fase2 += passo2;
+    digitalWrite(10, (passo1 && fase1 < soglia) ? HIGH : LOW);
+    digitalWrite(11, (passo2 && fase2 < 10000) ? HIGH : LOW);
+  }
 }
 
 void startMusic() {

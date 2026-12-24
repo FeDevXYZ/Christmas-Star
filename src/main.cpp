@@ -6,6 +6,7 @@ const char* password = "";
 WiFiServer server(80);
 int selectedAnimation = 1;
 int playingAnimation = 1;
+bool riproduciMusica = false;
 void checkHTTP() {
  WiFiClient client = server.available();
  if (!client) return;
@@ -33,6 +34,9 @@ void checkHTTP() {
  if (request.indexOf("GET /anim/6") >= 0) {
   selectedAnimation = 6;
  }
+ if (request.indexOf("GET /musica") >= 0) {
+  riproduciMusica = !riproduciMusica;
+ }
 
  client.print(R"rawliteral(
 <!DOCTYPE html>
@@ -48,6 +52,7 @@ void checkHTTP() {
 <button onclick="location.href='/anim/4'">Fade 2</button>
 <button onclick="location.href='/anim/5'">Fade 1</button>
 <button onclick="location.href='/anim/6'">Fade 3</button>
+<button onclick="location.href='/musica'">Toggle musica</button>
 </body>
 </html>
 )rawliteral");
