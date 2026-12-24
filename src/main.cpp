@@ -34,9 +34,37 @@ void checkHTTP() {
  if (request.indexOf("GET /anim/6") >= 0) {
   selectedAnimation = 6;
  }
- if (request.indexOf("GET /musica") >= 0) {
+ if (request.indexOf("GET /musica HTTP") >= 0) {
   riproduciMusica = !riproduciMusica;
  }
+ if (request.indexOf("GET /musica/0") >= 0) {
+  selectMusic(0);
+ }
+ if (request.indexOf("GET /musica/1") >= 0) {
+  selectMusic(1);
+ }
+ if (request.indexOf("GET /musica/2") >= 0) {
+  selectMusic(2);
+ }
+ if (request.indexOf("GET /musica/3") >= 0) {
+  selectMusic(3);
+ }
+ if (request.indexOf("GET /musica/4") >= 0) {
+  selectMusic(4);
+ }
+ if (request.indexOf("GET /musica/5") >= 0) {
+  selectMusic(5);
+ }
+ if (request.indexOf("GET /musica/6") >= 0) {
+  selectMusic(6);
+ }
+ if (request.indexOf("GET /musica/7") >= 0) {
+  selectMusic(7);
+ }
+ if (request.indexOf("GET /musica/8") >= 0) {
+  selectMusic(8);
+ }
+
 
  client.print(R"rawliteral(
 <!DOCTYPE html>
@@ -52,7 +80,18 @@ void checkHTTP() {
 <button onclick="location.href='/anim/4'">Fade 2</button>
 <button onclick="location.href='/anim/5'">Fade 1</button>
 <button onclick="location.href='/anim/6'">Fade 3</button>
+<div></div><div></div>
 <button onclick="location.href='/musica'">Toggle musica</button>
+<div></div>
+<button onclick="location.href='/musica/0'">Carol of the bells</button>
+<button onclick="location.href='/musica/1'">Jingle Bells</button>
+<button onclick="location.href='/musica/2'">We wish you a merry Christmas</button>
+<button onclick="location.href='/musica/3'">Deck the halls</button>
+<button onclick="location.href='/musica/4'">Astro del ciel</button>
+<button onclick="location.href='/musica/5'">Joy to the world</button>
+<button onclick="location.href='/musica/6'">Adeste fideles</button>
+<button onclick="location.href='/musica/7'">Gloria</button>
+<button onclick="location.href='/musica/8'">Tu scendi dalle stelle</button>
 </body>
 </html>
 )rawliteral");

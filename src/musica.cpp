@@ -271,7 +271,7 @@ const uint16_t LENTEZZA = 125;    // 100 = velocita' di prima
 volatile uint8_t requestedMusic = 0;
 static FspTimer timerMusica;
 
-void selezionaMusica(uint8_t music) {
+void selectMusic(uint8_t music) {
   if (music < 9) {
     requestedMusic = music;
   }
