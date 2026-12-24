@@ -1,8 +1,8 @@
 #include <Arduino.h>
 #include <musica.h>
 #include <WiFiS3.h>
-const char* ssid = "";
-const char* password = "";
+const char* ssid = "TIM-66963976";
+const char* password = "6R9dR3PbyDskdhX7H42SPS3N";
 WiFiServer server(80);
 int selectedAnimation = 1;
 int playingAnimation = 1;

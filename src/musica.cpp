@@ -252,13 +252,30 @@ const Canzone playlist[] = {
   CANZONE(tuscendi, 357),
   CANZONE(pause, 32)
 };
+const uint8_t music_index[] = {
+  0,  // Carol of the Bells
+  2,  // Jingle Bells
+  4,  // We Wish You a Merry Christmas
+  6,  // Deck the Halls
+  8,  // Astro del ciel
+  10, // Joy to the World
+  12, // Adeste fideles
+  14, // Gloria
+  16  // Tu scendi dalle stelle
+};
 
 const uint8_t NUM_CANZONI = sizeof(playlist) / sizeof(playlist[0]);
 const uint32_t STACCO = TICK_HZ * 25 / 1000;  // 25 ms tra le note
 const uint8_t RIPETIZIONI = 2;    // quante volte suona ogni brano
 const uint16_t LENTEZZA = 125;    // 100 = velocita' di prima
-
+volatile uint8_t requestedMusic = 0;
 static FspTimer timerMusica;
+
+void selezionaMusica(uint8_t music) {
+  if (music < 9) {
+    requestedMusic = music;
+  }
+}
 
 static void suona(timer_callback_args_t *) {
   if (riproduciMusica){
@@ -266,6 +283,12 @@ static void suona(timer_callback_args_t *) {
     static uint16_t indice = 0;
     static uint32_t restanti = 0, totale = 0;
     static uint16_t passo1, passo2, fase1, fase2, soglia;
+    if (brano != music_index[requestedMusic]) {
+      brano = music_index[requestedMusic];
+      indice = 0;
+      ripetizione = 0;
+      restanti = 0;
+    }
 
     if (restanti == 0) {  // carica la nota successiva
       const Canzone &c = playlist[brano];
