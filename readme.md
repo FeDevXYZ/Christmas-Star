@@ -3,7 +3,7 @@
 A simple star made out of cardboard and polystyrene. Contains 6 red LEDs to illuminate and 2 buzzers to make Christmas music.
 
 ## See it in action
-![showcase](docs/showcasing.mp4)  
+![showcase](docs⁄showcasing.mp4)  
 
 ## Why I made it
 I made it because I wanted to take on a challenge with Arduino since I didn't use it for a while. This has been a great occasion to review my coding abilities and pass a good time with my loved ones.
